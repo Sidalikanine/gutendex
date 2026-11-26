@@ -193,7 +193,7 @@ REST_FRAMEWORK = {
     'DEFAULT_RENDERER_CLASSES': (
         'rest_framework.renderers.JSONRenderer',
     ),
-    'PAGE_SIZE': 30
+    'PAGE_SIZE': 30 # Number of items per page
 }
 
 
