@@ -15,7 +15,7 @@ from books.models import *
 
 TEMP_PATH = settings.CATALOG_TEMP_DIR
 
-URL = 'https://gutenberg.org/cache/epub/feeds/rdf-files.tar.bz2'
+URL = 'https://gutenberg.pglaf.org/cache/epub/feeds/rdf-files.tar.bz2'
 DOWNLOAD_PATH = os.path.join(TEMP_PATH, 'catalog.tar.bz2')
 
 MOVE_SOURCE_PATH = os.path.join(TEMP_PATH, 'cache/epub')
@@ -56,6 +56,8 @@ def download_file(url, path, retries=5):
                             f.write(chunk)
             return
         except (requests.exceptions.RequestException, Exception) as e:
+            if os.path.exists(path):
+                os.remove(path)
             if i == retries - 1:
                 raise
             log(f'  Download failed ({e}). Retrying in 5 seconds... ({i + 1}/{retries})')
